@@ -1,2 +1,2 @@
-[[Python 환경]]
-[[Tree 설치]]
+* [[Python 환경]]
+* [[Tree 설치]]
