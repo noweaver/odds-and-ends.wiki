@@ -1,5 +1,3 @@
-# Hive
-
 ## Hive 데이터, 로컬 CSV 파일로
 
 * Comma
