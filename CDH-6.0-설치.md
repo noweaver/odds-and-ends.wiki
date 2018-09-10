@@ -20,6 +20,22 @@ $ sudo vi /etc/hosts
 
 ```bash
 $ ssh -i dev-bigdata.pem centos@spark-master1
+
+$ sudo vi /etc/ssh/sshd_config
+#PasswordAuthentication no
+PasswordAuthentication yes
+
+$ sudo systemctl restart sshd
+$ sudo systemctl status sshd
+● sshd.service - OpenSSH server daemon
+   Loaded: loaded (/usr/lib/systemd/system/sshd.service; enabled; vendor preset: enabled)
+   Active: active (running) since 월 2018-09-10 06:48:34 UTC; 5s ago
+     Docs: man:sshd(8)
+           man:sshd_config(5)
+ Main PID: 19168 (sshd)
+   CGroup: /system.slice/sshd.service
+           └─19168 /usr/sbin/sshd -D
+
 $ sudo adduser spark
 $ sudo passwd spark
 $ sudo vi /etc/hosts
