@@ -27,17 +27,10 @@ PasswordAuthentication yes
 
 $ sudo systemctl restart sshd
 $ sudo systemctl status sshd
-● sshd.service - OpenSSH server daemon
-   Loaded: loaded (/usr/lib/systemd/system/sshd.service; enabled; vendor preset: enabled)
-   Active: active (running) since 월 2018-09-10 06:48:34 UTC; 5s ago
-     Docs: man:sshd(8)
-           man:sshd_config(5)
- Main PID: 19168 (sshd)
-   CGroup: /system.slice/sshd.service
-           └─19168 /usr/sbin/sshd -D
 
 $ sudo adduser spark
 $ sudo passwd spark
+
 $ sudo vi /etc/hosts
 192.168.2.53    spark-manager1
 192.168.2.54    spark-manager2
@@ -57,5 +50,5 @@ HOSTNAME spark-manager1
 $ sudo hostnamectl set-hostname spark-node1
 $ exit
 ```
-나머지 모두 반복해서 설정
+나머지 노드도 모두 반복해서 설정
 
