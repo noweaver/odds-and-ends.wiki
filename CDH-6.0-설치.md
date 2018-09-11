@@ -1,8 +1,29 @@
 ## 사전작업
 
+```
+# grep . /etc/*-release
+/etc/centos-release:CentOS Linux release 7.4.1708 (Core) 
+/etc/os-release:NAME="CentOS Linux"
+/etc/os-release:VERSION="7 (Core)"
+/etc/os-release:ID="centos"
+/etc/os-release:ID_LIKE="rhel fedora"
+/etc/os-release:VERSION_ID="7"
+/etc/os-release:PRETTY_NAME="CentOS Linux 7 (Core)"
+/etc/os-release:ANSI_COLOR="0;31"
+/etc/os-release:CPE_NAME="cpe:/o:centos:centos:7"
+/etc/os-release:HOME_URL="https://www.centos.org/"
+/etc/os-release:BUG_REPORT_URL="https://bugs.centos.org/"
+/etc/os-release:CENTOS_MANTISBT_PROJECT="CentOS-7"
+/etc/os-release:CENTOS_MANTISBT_PROJECT_VERSION="7"
+/etc/os-release:REDHAT_SUPPORT_PRODUCT="centos"
+/etc/os-release:REDHAT_SUPPORT_PRODUCT_VERSION="7"
+/etc/redhat-release:CentOS Linux release 7.4.1708 (Core) 
+/etc/system-release:CentOS Linux release 7.4.1708 (Core) 
+```
+
 ### 클라이언트 설정(개인 PC 또는 랩탑)
 
-```bash
+```
 $ sudo vi /etc/hosts
 
 # sprak test node
@@ -18,8 +39,8 @@ $ sudo vi /etc/hosts
 
 ### 클러스터 설정(8대 노드 동일, 호스트 이름만 변경)
 
-```bash
-$ ssh -i dev-bigdata.pem centos@spark-master1
+```
+$ ssh -i dev-bigdata.pem centos@spark-manager1
 
 $ sudo vi /etc/ssh/sshd_config
 #PasswordAuthentication no
@@ -51,4 +72,92 @@ $ sudo hostnamectl set-hostname spark-node1
 $ exit
 ```
 나머지 노드도 모두 반복해서 설정
+
+### 병렬설정 작업
+
+```
+$ su - rooot
+# ssh-keygen -t rsa
+# ssh-copy-id -i ~/.ssh/id_rsa.pub spark-manager1
+# ssh-copy-id -i ~/.ssh/id_rsa.pub spark-manager2
+# ssh-copy-id -i ~/.ssh/id_rsa.pub spark-node1
+# ssh-copy-id -i ~/.ssh/id_rsa.pub spark-node2
+# ssh-copy-id -i ~/.ssh/id_rsa.pub spark-node3
+# ssh-copy-id -i ~/.ssh/id_rsa.pub spark-node4
+# ssh-copy-id -i ~/.ssh/id_rsa.pub spark-node5
+# ssh-copy-id -i ~/.ssh/id_rsa.pub spark-node6
+
+# scp -r ~/.ssh/* spark-manager1:~/.ssh/
+# scp -r ~/.ssh/* spark-manager2:~/.ssh/
+# scp -r ~/.ssh/* spark-node1:~/.ssh/
+# scp -r ~/.ssh/* spark-node2:~/.ssh/
+# scp -r ~/.ssh/* spark-node3:~/.ssh/
+# scp -r ~/.ssh/* spark-node4:~/.ssh/
+# scp -r ~/.ssh/* spark-node5:~/.ssh/
+# scp -r ~/.ssh/* spark-node6:~/.ssh/
+
+# cd /usr/local/src
+# wget http://parallel-ssh.googlecode.com/files/pssh-2.1.1.tar.gz
+# tar xvf pssh-2.1.1.tar.gz
+# cd pssh-2.1.1
+# wget 'http://peak.telecommunity.com/dist/ez_setup.py'
+# python ez_setup.py
+# python setup.py install
+
+# cd ~
+# touch all_clusters.text nodes.text
+# cat /etc/hosts > all_clusters.text
+# vi all_clusters.text
+spark-manager1
+spark-manager2
+spark-node1
+spark-node2
+spark-node3
+spark-node4
+spark-node5
+spark-node6
+
+# cat /etc/hosts > all_clusters.text
+# vi nodes.text
+spark-node1
+spark-node2
+spark-node3
+spark-node4
+spark-node5
+spark-node6
+```
+### 방화벽 해제
+
+```
+$ su - root
+
+# pssh -h ~/all_clusters.text systemctl status fiirewalld
+# pssh -h ~/all_clusters.text chkconfig iptables off
+
+# vi /etc/sysconfig/selinux
+#SELINUX=enforcing
+SELINUX=disabled
+
+# pscp -h ~/all_clusters.text /etc/sysconfig/selinux /etc/sysconfig/selinux 
+# pssh -h ~/all_clusters.text 'setenforce 0'
+
+```
+
+### swappiness 설정
+
+```
+```
+
+### ntp 동기화
+
+```
+```
+
+### file descriptor 변경
+
+```
+```
+
+### 클러스터 리부팅
+
 
