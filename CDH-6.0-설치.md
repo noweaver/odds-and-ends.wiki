@@ -39,7 +39,7 @@ $ sudo vi /etc/hosts
 10.12.14.219	spark-node6
 ```
 
-### 클러스터 설정(8대 노드 동일, 호스트 이름만 변경)
+## 클러스터 설정(8대 노드 동일, 호스트 이름만 변경)
 
 ```
 $ ssh -i dev-bigdata.pem centos@spark-manager1
@@ -73,7 +73,7 @@ $ vi ~/.bash_profile
 alias spark-manager1='sshpass -p'spark!01' ssh -o StrictHostKeyChecking=no spark-manager1 -lspark'
 ```
 
-### 병렬설정 작업
+## 병렬설정 작업
 
 사용자 클라이언트에서 spark-manager1 로 접속한다. 
 
@@ -150,7 +150,7 @@ spark-node6
 # pscp -h ~/clusters.text /etc/hosts /etc/hosts
 ```
 
-### 방화벽 해제
+## 방화벽 해제
 
 ```
 # pssh -h ~/clusters.text systemctl status fiirewalld
@@ -164,7 +164,7 @@ SELINUX=disabled
 # pssh -h ~/clusters.text 'setenforce 0'
 ```
 
-### swappiness 설정
+## swappiness 설정
 
 ```
 # pssh -h ~/clusters.text  'sysctl -w vm.swappiness=0'
@@ -172,7 +172,7 @@ SELINUX=disabled
 # pscp -h ~/nodes.text  /etc/sysctl.conf   /etc/sysctl.conf
 ```
 
-### transparent_hugepage 설정
+## transparent_hugepage 설정
 
 ```
 # pssh -h ~/clusters.text   echo never > /sys/kernel/mm/transparent_hugepage/defrag
@@ -184,7 +184,7 @@ SELINUX=disabled
 # pscp -h ~/nodes.text /etc/rc.local  /etc/rc.local
 ```
 
-### ntp 동기화
+## ntp 동기화
 
 서버 주소는 http://www.pool.ntp.org/ 에서 지역을 아시아로 했을 때의 서버 주소 확인할 수 있다. 
 
@@ -216,7 +216,7 @@ server 3.asia.pool.ntp.org
 # pssh -h ~/clusters.text chkconfig ntpd on
 ```
 
-### file descriptor 변경
+## file descriptor 변경
 
 ```
 # vi /etc/security/limits.conf
@@ -229,7 +229,7 @@ root soft nofile 131072
 # pscp -h ~/nodes.text /etc/security/limits.conf  /etc/security/limits.conf
 ```
 
-### 클러스터 리부팅
+## 클러스터 리부팅
 
 ```
 # pssh -h ~/clusters.text  reboot
