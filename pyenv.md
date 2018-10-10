@@ -44,7 +44,10 @@ $ pyenv global anaconda3-5.3.0
 * anaconda3-5.3.0 (set by /home/spark/.pyenv/version)
 ```
 
-* Anaconda 설정
+## Anaconda 설정
+
+주의 해야 하는 것이 pyenv 의 설치 환경과 conda 의 가상환경은 다름. 
+
 
 ```
 $ vi .bash_profile
@@ -72,7 +75,5 @@ $ pyenv versions
   3.7.0
 * anaconda3-5.3.0 (set by /home/spark/.pyenv/version)
   anaconda3-5.3.0/envs/jupyter-env
-
-// pyenv 의 설치 환경과 conda 의 가상환경은 다름
 ```
 
