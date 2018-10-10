@@ -29,14 +29,17 @@ $ pyenv install -l
 $ pyenv install 3.7.0
 $ pyenv versions
   3.7.0
+
 $ pyenv install anaconda3-5.3.0
 $ pyenv versions
   3.7.0
   anaconda3-5.3.0
+
 $ pyenv global 3.7.0
 $ pyenv versions
 * 3.7.0 (set by /home/spark/.pyenv/version)
   anaconda3-5.3.0
+
 $ pyenv global anaconda3-5.3.0
   3.7.0
 * anaconda3-5.3.0 (set by /home/spark/.pyenv/version)
