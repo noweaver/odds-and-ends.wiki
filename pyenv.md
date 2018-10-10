@@ -43,3 +43,36 @@ $ pyenv global anaconda3-5.3.0
   3.7.0
 * anaconda3-5.3.0 (set by /home/spark/.pyenv/version)
 ```
+
+* Anaconda 설정
+
+```
+$ vi .bash_profile
+# Python 환경
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
+
+CONDA_HOME="$PYENV_ROOT/versions/anaconda3-5.3.0"
+export PATH="$CONDA_HOME/bin:$PATH"
+```
+```
+$ conda create -y -n jupyter-env python=3.6
+$ source activate jupyter-env
+(jupyter-env) $ // 가상환경 바뀜
+
+$ conda env list
+# conda environments:
+#
+base                     /home/spark/.pyenv/versions/anaconda3-5.3.0
+jupyter-env           *  /home/spark/.pyenv/versions/anaconda3-5.3.0/envs/jupyter-env
+
+$ pyenv versions
+  system
+  3.7.0
+* anaconda3-5.3.0 (set by /home/spark/.pyenv/version)
+  anaconda3-5.3.0/envs/jupyter-env
+
+// pyenv 의 설치 환경과 conda 의 가상환경은 다름
+```
+
