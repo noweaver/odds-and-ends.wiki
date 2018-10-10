@@ -1,5 +1,3 @@
-* 참고: https://cjh5414.github.io/ubuntu-pyenv-virtualenv/
-
 # 우분투
 
 ## DevKit 설치
