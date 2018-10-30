@@ -42,9 +42,7 @@ a support request with your network engineering team.
 SSLError(MaxRetryError('HTTPSConnectionPool(host=\'repo.anaconda.com\', port=443): Max retries exceeded with url: /pkgs/msys2/noarch/repodata.json.bz2 (Caused by SSLError(SSLError("bad handshake: Error([(\'SSL routines\', \'ssl3_get_server_certificate\', \'certificate verify failed\')])")))'))
 
 
-
 $ conda config --set ssl_verify no
-
 $ conda update anaconda
 Solving environment: ...working... done
 
