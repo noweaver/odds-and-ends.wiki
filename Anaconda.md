@@ -43,15 +43,15 @@ SSLError(MaxRetryError('HTTPSConnectionPool(host=\'repo.anaconda.com\', port=443
 
 
 
-KMA40949@K0090142 MINGW64 kma (master)$ conda config --set ssl_verify no
+$ conda config --set ssl_verify no
 
-KMA40949@K0090142 MINGW64 kma (master)$ conda update anaconda
+$ conda update anaconda
 Solving environment: ...working... done
 
 # All requested packages already installed.
 
 
-KMA40949@K0090142 MINGW64 kma (master)$ conda install -y pandas
+$ conda install -y pandas
 Solving environment: ...working... done
 
 # All requested packages already installed.
