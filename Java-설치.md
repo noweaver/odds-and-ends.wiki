@@ -2,7 +2,8 @@
 wget https://cdn.azul.com/zulu/bin/zulu1.8.0_66-8.11.0.1-x86lx64.zip
 sudo mkdir /usr/lib/jvm
 sudo cp zulu1.8.0_66-8.11.0.1-x86lx64.zip /usr/lib/jvm/
-sudo cd /usr/lib/jvm/
+
+cd /usr/lib/jvm/
 sudo unzip zulu1.8.0_66-8.11.0.1-x86lx64.zip
 
 
