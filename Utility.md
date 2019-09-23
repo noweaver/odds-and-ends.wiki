@@ -1,1 +1,2 @@
 * [[Synergy]]
+* [[VS Code]]
