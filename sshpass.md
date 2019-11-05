@@ -3,4 +3,6 @@ $ brew install https://raw.githubusercontent.com/kadwanev/bigboybrew/master/Libr
 $ vi .bashrc
 
 alias tz00g0001="sshpass -p {password} ssh -o StrictHostKeyChecking=no {id}@tz00g0001"
+
+$ source .bashrc
 ```
