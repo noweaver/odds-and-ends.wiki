@@ -1,6 +1,6 @@
 1. [[Mac]]
 1. [[Ubuntu]]
-1. [[Tips & Tech]]
+1. [[Utility]]
 1. [[Data Science Engineering]]
 1. [[DevKit]]
 1. [[Blockchain]]
