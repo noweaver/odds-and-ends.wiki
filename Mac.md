@@ -4,7 +4,7 @@
   - Ryan Guhnguk Ahn 계정 생성함
 * 사용자 소프트웨어 설치
   - VS Code
-  - Karabiner: 오른쪽 Command 키를 한/영 전환키로 만들기
+  - [[Karabiner]]: 오른쪽 Command 키를 한/영 전환키로 만들기
   - SelfControl
   - Spectacle
   - Checkor for Mac
