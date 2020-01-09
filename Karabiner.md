@@ -1,6 +1,7 @@
 참고: https://blog.naver.com/hankboy/221551366310
 
 
+
 https://github.com/noweaver/odds-and-ends/blob/master/KorEng%26Hanja.json
 
 파인더를 열고 shift+command+g 를 누른 후 아래의 경로를 복&붙 하여 폴더로 이동합니다.
